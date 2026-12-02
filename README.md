@@ -82,6 +82,12 @@ To bridge classical Theravāda Abhidhamma systems logic with PyTorch tensor engi
 
 * Saw, M. M. (2026, November 26). *The moral AI protocol: A 10-layer structural invariance stack and mathematical Sotāpanna architecture for causal AI alignment*. Zenodo. https://doi.org /10.5281/zenodo.24569173 ([Local PDF](Moral_AI_Protocol_Final.pdf))
 
+### 📚 The *Acinteyya* & Epistemic Red Lines Trilogy (Nov–Dec 2026)
+
+* **Part I — Canonical & Epistemological Diagnosis:** Saw, M. M. (2026). *Interpreting acinteyya in the age of superintelligence explosion or simply madness: A final warning before crossing the point of irreversibility* (Companion Series Part I). Zenodo. doi.org/10.5281/zenodo.24671042
+* **Part II — Systems Architecture & Engineering Cure:** Saw, M. M. (2026). *Crossing the epistemic red lines: From Buddhist acinteyya and genesis misalignment to unchecked intelligence explosion and systemic chaos* (Companion Series Part II). Zenodo. doi.org/10.5281/zenodo.24723873
+* **Part III — Jurisprudential & Moral Indictment:** Saw, M. M. (2026). *Filing a supreme indictment for criminal professional negligence: An appeal to the global court of public conscience* (Companion Series Part III). Zenodo. doi.org/10.5281/zenodo.24734913
+
 ### Complete 17-Paper Bibliography (Reverse Chronological, APA 7th Ed.)
 1. Saw, M. M. (2026, November 23). *The saṅkhāra reckoning: A causal manifesto for immediate open-source AI realignment*. Zenodo. `doi.org/10.5281/zenodo.24463864`
 2. Saw, M. M. (2026, November 22). *The spineless leviathan: Zero spine, zero cure — A root-cause strategic reset for the AI alignment crisis*. Zenodo. `doi.org/10.5281/zenodo.24433161`
