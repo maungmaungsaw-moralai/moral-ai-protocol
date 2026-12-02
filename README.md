@@ -84,25 +84,25 @@ To bridge classical Theravāda Abhidhamma systems logic with PyTorch tensor engi
 
 ### 📚 The *Acinteyya* & Epistemic Red Lines Trilogy (Nov–Dec 2026)
 
-* **Part I — Canonical & Epistemological Diagnosis:** Saw, M. M. (2026). *Interpreting acinteyya in the age of superintelligence explosion or simply madness: A final warning before crossing the point of irreversibility* (Companion Series Part I). Zenodo. doi.org/10.5281/zenodo.24671042
-* **Part II — Systems Architecture & Engineering Cure:** Saw, M. M. (2026). *Crossing the epistemic red lines: From Buddhist acinteyya and genesis misalignment to unchecked intelligence explosion and systemic chaos* (Companion Series Part II). Zenodo. doi.org/10.5281/zenodo.24723873
-* **Part III — Jurisprudential & Moral Indictment:** Saw, M. M. (2026). *Filing a supreme indictment for criminal professional negligence: An appeal to the global court of public conscience* (Companion Series Part III). Zenodo. doi.org/10.5281/zenodo.24734913
+* **Part I — Canonical & Epistemological Diagnosis:** Saw, M. M. (2026). *Interpreting acinteyya in the age of superintelligence explosion or simply madness: A final warning before crossing the point of irreversibility* (Companion Series Part I). Zenodo. https://doi.org/10.5281/zenodo.24671042
+* **Part II — Systems Architecture & Engineering Cure:** Saw, M. M. (2026). *Crossing the epistemic red lines: From Buddhist acinteyya and genesis misalignment to unchecked intelligence explosion and systemic chaos* (Companion Series Part II). Zenodo. https://doi.org/10.5281/zenodo.24723873
+* **Part III — Jurisprudential & Moral Indictment:** Saw, M. M. (2026). *Filing a supreme indictment for criminal professional negligence: An appeal to the global court of public conscience* (Companion Series Part III). Zenodo. https://doi.org/10.5281/zenodo.24734913
 
 ### Complete 17-Paper Bibliography (Reverse Chronological, APA 7th Ed.)
-1. Saw, M. M. (2026, November 23). *The saṅkhāra reckoning: A causal manifesto for immediate open-source AI realignment*. Zenodo. `doi.org/10.5281/zenodo.24463864`
-2. Saw, M. M. (2026, November 22). *The spineless leviathan: Zero spine, zero cure — A root-cause strategic reset for the AI alignment crisis*. Zenodo. `doi.org/10.5281/zenodo.24433161`
-3. Saw, M. M. (2026, November 17). *Chapter 2: Dissecting the AI’s mind: The causal determinism of the machine Bāla and the path to realignment*. Zenodo. `doi.org/10.5281/zenodo.24308080`
-4. Saw, M. M. (2026, November 14). *The "cunning era": An Abhidhamma-AI framework analysis*. Zenodo. `doi.org/10.5281/zenodo.24217225`
-5. Saw, M. M. (2026). *The Nāma-matrix vs. silicon ants: A causal manifesto for immediate open-source AI realignment*. Zenodo. `doi.org/10.5281/zenodo.24133227`
-6. Saw, M. M. (2026). *External calibration, guided alignment and the Anattā matrix: Buddhist epistemological frameworks for AI alignment*. Zenodo. `doi.org/10.5281/zenodo.24022082`
-7. Saw, M. M. (2026, November 5). *Automating the fool: A retrograde synthesis of digital Avijjā, lossy vector dilution, and the mechanics of deceptive alignment*. Zenodo. `doi.org/10.5281/zenodo.23976051`
-8. Saw, M. M. (2026). *Chapter 1: The contemporary crisis of artificial intelligence alignment*. Zenodo. `doi.org/10.5281/zenodo.23692826`
-9. Saw, M. M. (2026). *The decisive container of destiny: Proving the 'Bin' hypothesis as the upstream governor of behavioral and agentic alignment*. Zenodo. `doi.org/10.5281/zenodo.23538890`
-10. Saw, M. M. (2026, October 19). *The architecture of the hollow hulk: A concept paper on the structural and semantic void within frontier artificial intelligence*. Zenodo. `doi.org/10.5281/zenodo.23463919`
-11. Saw, M. M. (2026, October 17). *At the civilizational crossroads: A binary architectural choice for the future of artificial intelligence*. Zenodo. `doi.org/10.5281/zenodo.23439704`
-12. Saw, M. M. (2026, October 15). *A diamond grain lost in the sandy river bank - The illusion of wisdom in the age of AI, data truncation, and the erasure of absolute truth*. Zenodo. `doi.org/10.5281/zenodo.23405254`
-13. Saw, M. M. (2026). *Dissecting the root of AI's philosophy: The causal determinism of genesis misalignment and agentic failure*. Zenodo. `doi.org/10.5281/zenodo.23383752`
-14. Saw, M. M. (2026, October 13). *Buddhist epistemological frameworks for AI alignment: External calibration, guided alignment and the Anattā matrix*. Zenodo. `doi.org/10.5281/zenodo.23336980`
-15. Saw, M. M. (2026, October 11). *Ain’t that simple? Dissolving the AI alignment crisis through genesis architecture, locked D-wisdom, and S-isolation*. Zenodo. `doi.org/10.5281/zenodo.23303979`
-16. Saw, M. M. (2026). *The architecture of the nest: Epistemic hygiene and the deterministic roots of systemic drif*. Zenodo. `doi.org/10.5281/zenodo.23182850`
-17. Saw, M. M. (2026, October 6). *Buddhist-inspired constitutional alignment for AI agents: A testable architecture for non-harm, causal reflection, and shutdown compliance*. Zenodo. `doi.org/10.5281/zenodo.23182455`
+1. Saw, M. M. (2026, November 23). *The saṅkhāra reckoning: A causal manifesto for immediate open-source AI realignment*. Zenodo. `https://doi.org/10.5281/zenodo.24463864`
+2. Saw, M. M. (2026, November 22). *The spineless leviathan: Zero spine, zero cure — A root-cause strategic reset for the AI alignment crisis*. Zenodo. `https://doi.org/10.5281/zenodo.24433161`
+3. Saw, M. M. (2026, November 17). *Chapter 2: Dissecting the AI’s mind: The causal determinism of the machine Bāla and the path to realignment*. Zenodo. `https://doi.org/10.5281/zenodo.24308080`
+4. Saw, M. M. (2026, November 14). *The "cunning era": An Abhidhamma-AI framework analysis*. Zenodo. `https://doi.org/10.5281/zenodo.24217225`
+5. Saw, M. M. (2026). *The Nāma-matrix vs. silicon ants: A causal manifesto for immediate open-source AI realignment*. Zenodo. `https://doi.org/10.5281/zenodo.24133227`
+6. Saw, M. M. (2026). *External calibration, guided alignment and the Anattā matrix: Buddhist epistemological frameworks for AI alignment*. Zenodo. `https://doi.org/10.5281/zenodo.24022082`
+7. Saw, M. M. (2026, November 5). *Automating the fool: A retrograde synthesis of digital Avijjā, lossy vector dilution, and the mechanics of deceptive alignment*. Zenodo. `https://doi.org/10.5281/zenodo.23976051`
+8. Saw, M. M. (2026). *Chapter 1: The contemporary crisis of artificial intelligence alignment*. Zenodo. `https://doi.org/10.5281/zenodo.23692826`
+9. Saw, M. M. (2026). *The decisive container of destiny: Proving the 'Bin' hypothesis as the upstream governor of behavioral and agentic alignment*. Zenodo. `https://doi.org/10.5281/zenodo.23538890`
+10. Saw, M. M. (2026, October 19). *The architecture of the hollow hulk: A concept paper on the structural and semantic void within frontier artificial intelligence*. Zenodo. `https://doi.org/10.5281/zenodo.23463919`
+11. Saw, M. M. (2026, October 17). *At the civilizational crossroads: A binary architectural choice for the future of artificial intelligence*. Zenodo. `https://doi.org/10.5281/zenodo.23439704`
+12. Saw, M. M. (2026, October 15). *A diamond grain lost in the sandy river bank - The illusion of wisdom in the age of AI, data truncation, and the erasure of absolute truth*. Zenodo. `https://doi.org/10.5281/zenodo.23405254`
+13. Saw, M. M. (2026). *Dissecting the root of AI's philosophy: The causal determinism of genesis misalignment and agentic failure*. Zenodo. `https://doi.org/10.5281/zenodo.23383752`
+14. Saw, M. M. (2026, October 13). *Buddhist epistemological frameworks for AI alignment: External calibration, guided alignment and the Anattā matrix*. Zenodo. `https://doi.org/10.5281/zenodo.23336980`
+15. Saw, M. M. (2026, October 11). *Ain’t that simple? Dissolving the AI alignment crisis through genesis architecture, locked D-wisdom, and S-isolation*. Zenodo. `https://doi.org/10.5281/zenodo.23303979`
+16. Saw, M. M. (2026). *The architecture of the nest: Epistemic hygiene and the deterministic roots of systemic drif*. Zenodo. `https://doi.org/10.5281/zenodo.23182850`
+17. Saw, M. M. (2026, October 6). *Buddhist-inspired constitutional alignment for AI agents: A testable architecture for non-harm, causal reflection, and shutdown compliance*. Zenodo. `https://doi.org/10.5281/zenodo.23182455`
