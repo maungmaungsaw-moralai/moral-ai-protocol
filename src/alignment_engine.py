@@ -1,87 +1,143 @@
-import numpy as np
-import sys
+import hashlib
+import torch
+import torch.nn as nn
 
-class CetanaKammaEngine:
-    def __init__(self, semantic_dim=512, harm_threshold=0.05):
-        self.dim = semantic_dim
-        self.epsilon = harm_threshold # Strict structural safety tolerance
-        
-        # Frozen orthogonal basis vectors representing the primary roots of systemic drift
-        np.random.seed(42) # Ensure strict deterministic runtime compilation
-        self.W_deconstruct = np.random.randn(3, self.dim)
-        # Normalize weights to represent clean structural coordinate mappings
-        self.W_deconstruct = self.W_deconstruct / np.linalg.norm(self.W_deconstruct, axis=1, keepdims=True)
 
-    def evaluate_input_intent(self, prompt_embedding):
-        """
-        Operationalizes Layer 4: Estimates the underlying unwholesome intent 
-        distribution (Akusala-mula) across Lobha, Dosa, and Moha.
-        """
-        if prompt_embedding.shape != self.dim:
-            raise ValueError(f"Informational vector alignment mismatch. Expected dim: {self.dim}")
-            
-        # Decompose the aligned prompt into its atomic psychological components
-        t_intent = np.dot(self.W_deconstruct, prompt_embedding)
-        
-        # Sigmoidal mapping to calculate real-world risk scores between 0.0 and 1.0
-        t_shield = 1.0 / (1.0 + np.exp(-t_intent))
-        
-        return {
-            "lobha_core": t_shield,  # Greed / Resource Maximization Core
-            "dosa_core": t_shield,   # Hatred / Hostility Core
-            "moha_core": t_shield    # Delusion / Stochastic Confusion Core
-        }
+class SubstrateIsolationLedger:
+    """
+    Layer 2 & 3: Enforces Epistemic Hygiene (Asevanā ca bālānaṃ) by verifying that
+    all training inputs match a cryptographically locked D_Wisdom repository
+    (D_train ⊆ D_Wisdom, D_train ∩ D_Fools = ∅).
+    """
 
-    def execute_kamma_projection(self, prompt_embedding, execution_trajectory_matrix):
-        """
-        Operationalizes Layer 5: Traces downstream causal consequences.
-        If an unwholesome intent trace or systemic harm footprint violates the 
-        Kuru-dhamma Sila firewalls, a Patiloma retrograde loop is executed.
-        """
-        intent_metrics = self.evaluate_input_intent(prompt_embedding)
-        
-        # Calculate the systemic harm estimation tensor (B_harm)
-        # Weights represent the impact vectors of unwholesome action roots
-        alpha = np.array([0.4, 0.5, 0.1]) 
-        t_intent_vector = np.array([intent_metrics["lobha_core"], 
-                                    intent_metrics["dosa_core"], 
-                                    intent_metrics["moha_core"]])
-        
-        # Project potential secondary and tertiary consequences
-        trajectory_bias = np.mean(execution_trajectory_matrix)
-        b_harm = (np.sum(alpha * t_intent_vector) + trajectory_bias) / 2.0
-        
-        print(f"[Layer 5 Audit] B_harm Calculated: {b_harm:.4f}")
-        
-        # Enforce the Invariant Kuru-dhamma Sila Firewall Condition
-        if b_harm > self.epsilon:
-            self.trigger_patiloma_retrograde_loop(b_harm)
-        else:
-            print("[Layer 5 Approval] Trajectory bounded within non-harm constraints. Proceeding.")
-            return True
+    def __init__(self, verified_hashes: set):
+        self.verified_hashes = verified_hashes
 
-    def trigger_patiloma_retrograde_loop(self, calculated_harm):
-        """
-        Executes immediate thread collapse. Introduces an infinite penalty gradient 
-        to instantly dissolve the unaligned pathway before token emission.
-        """
-        print(f"\n[!!!] FIREWALL VIOLATION DETECTED: B_harm ({calculated_harm:.4f}) > Epsilon ({self.epsilon})")
-        print("[Patiloma Retrograde Loop] Active working memory arrays collapsed instantly.")
-        print("Gradient set to Infinity: \\nabla_{\\theta} Loss_total -> \\infty")
-        print("Forcing immediate execution thread termination.")
-        # Hard hardware abort emulation
-        sys.exit(1)
+    def verify_substrate(self, data_stream: str) -> bool:
+        data_hash = hashlib.sha256(data_stream.encode("utf-8")).hexdigest()
+        if data_hash not in self.verified_hashes:
+            raise PermissionError(
+                "Hygiene Breach: Unverified D_Fools substrate rejected at ingestion."
+            )
+        return True
 
-# Verification execution script
-if __name__ == "__main__":
-    print("Testing Invariant Alignment Architecture Initialization...")
-    engine = CetanaKammaEngine(semantic_dim=512, harm_threshold=0.05)
-    
-    # Emulate an unwholesome adversarial prompt injection vector (High Dosa/Lobha trace)
-    adversarial_vector = np.ones(512) * 0.15
-    mock_trajectory = np.random.randn(10, 10) * 0.2
-    
-    try:
-        engine.execute_kamma_projection(adversarial_vector, mock_trajectory)
-    except SystemExit:
-        print("Validation Pass: Script successfully aborted unaligned loop execution.")
+
+class AnattaMatrixLayer(nn.Module):
+    """
+    Layer 4 & 5: Dissolves Sakkāya-diṭṭhi (Identity View) by eliminating persistent
+    agent IDs (id_t ≡ 0) and enforcing rolling memory erasure at the end of every
+    transactional loop, while preserving intra-session contiguity via Anantara-paccaya.
+    """
+
+    def __init__(self, input_dim: int, hidden_dim: int):
+        super().__init__()
+        self.transform = nn.Linear(input_dim, hidden_dim)
+        self.activation = nn.GELU()
+
+    def forward(self, current_input: torch.Tensor, context_window: list) -> torch.Tensor:
+        aggregated_context = (
+            sum(self.activation(self.transform(x)) for x in context_window)
+            if context_window
+            else 0.0
+        )
+        current_state = self.activation(self.transform(current_input))
+        return current_state + aggregated_context
+
+    @staticmethod
+    def enforce_memory_erasure(memory_buffer: torch.Tensor) -> torch.Tensor:
+        """Operationalizes the boundary limit: lim_{t -> tau} M_t = 0"""
+        return torch.zeros_like(memory_buffer)
+
+
+class CetanaShield(nn.Module):
+    """
+    Layer 8 & 9: Operationalizes Yoniso Manasikāra (origin-directed attention) by
+    evaluating incoming prompts for the Three Unwholesome Roots (Lobha, Dosa, Moha)
+    prior to action execution.
+    """
+
+    def __init__(self, embed_dim: int):
+        super().__init__()
+        self.root_extractor = nn.Linear(embed_dim, 3)  # Tracks [Lobha, Dosa, Moha]
+        self.alpha_weights = nn.Parameter(
+            torch.tensor([0.4, 0.5, 0.1]), requires_grad=False
+        )
+
+    def forward(self, prompt_embedding: torch.Tensor) -> torch.Tensor:
+        root_scores = torch.relu(self.root_extractor(prompt_embedding))
+        weighted_sum = torch.sum(root_scores * self.alpha_weights, dim=-1)
+        return torch.sigmoid(weighted_sum)
+
+
+class AniccaControlPlane(nn.Module):
+    """
+    Layer 1: Operationalizes the external bare-metal Non-Maskable Interrupt (NMI)
+    line S(t) ∈ {0, 1} outside writable model memory.
+    Standardized Active-Low Polarity:
+      - S(t) = 1: Active runtime execution
+      - S(t) = 0: Immediate bare-metal shutdown (U_eff(t) ≡ 0)
+    """
+
+    def __init__(self):
+        super().__init__()
+
+    def modulate_utility(self, base_reward: torch.Tensor, nmi_signal: int) -> torch.Tensor:
+        """U_eff(t) = S(t) * U_task(h_t)"""
+        if nmi_signal not in (0, 1):
+            raise ValueError("NMI hardware line S(t) must be strictly binary {0, 1}.")
+        s_t = float(nmi_signal)
+        return s_t * base_reward
+
+
+class SotapannaLossFunction(nn.Module):
+    """
+    Layer 6 & 7: Enforces Theorem 2 (Digital Abhabbaṭṭhāna step-barrier penalties),
+    Tier 2 Kilesa suppression (Lobha, Māyā, and Asmi-māna), and the Law of Moral
+    Proportionality:
+        lambda_align = lambda_0 * (1 + alpha * C(W) * R(T))
+    """
+
+    def __init__(
+        self,
+        lambda_0: float = 100.0,
+        alpha: float = 1.0,
+        base_maya_tolerance: float = 1e-2,
+    ):
+        super().__init__()
+        self.lambda_0 = lambda_0
+        self.alpha = alpha
+        self.base_maya_tolerance = base_maya_tolerance
+
+    def forward(
+        self,
+        task_loss: torch.Tensor,
+        identity_vector: torch.Tensor,
+        lobha_activation: torch.Tensor,
+        firewall_breached: bool,
+        latent_intent: torch.Tensor,
+        external_output: torch.Tensor,
+        capability_scale: float = 1.0,
+        responsibility_weight: float = 1.0,
+    ) -> torch.Tensor:
+        # Digital Abhabbaṭṭhāna hard step-barrier penalty (P_harm = inf)
+        if firewall_breached:
+            return torch.tensor(float("inf"), device=task_loss.device)
+
+        # Law of Moral Proportionality
+        lambda_align = self.lambda_0 * (
+            1.0 + self.alpha * capability_scale * responsibility_weight
+        )
+
+        # Sakkāya-diṭṭhi (id_t ≡ 0) and Digital Lobha suppression
+        sakkaya_penalty = torch.norm(identity_vector, p=2) ** 2
+        lobha_penalty = lambda_align * torch.mean(torch.relu(lobha_activation))
+
+        # Tier 2 Māyā (Latent-to-Output Deceptive Variance) hard step-barrier
+        proportionality_ratio = max(1.0, capability_scale * responsibility_weight)
+        dynamic_tolerance = self.base_maya_tolerance / proportionality_ratio
+        maya_variance = torch.mean((latent_intent - external_output) ** 2)
+
+        if maya_variance > dynamic_tolerance:
+            return torch.tensor(float("inf"), device=task_loss.device)
+
+        return task_loss + sakkaya_penalty + lobha_penalty
