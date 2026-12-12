@@ -42,12 +42,75 @@ Modern frontier artificial intelligence relies on post-hoc behavioral containmen
 
 ---
 
-## Quickstart: Running the Sandbox Verification Suite
 
+# CHAPTER 3: SOTĀPANNA EXPLAINED — Mathematical & PyTorch Reference Implementation (release date - 12 December 2026)
+
+[![DOI](https://zenodo.org)](https://doi.org/10.5281/zenodo.25123114)
+[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
+[![Python 3.9+](https://shields.io)](https://python.org)
+[![PyTorch](https://shields.io)](https://pytorch.org)
+
+**Author:** Dr. Maung Maung Saw, MBBS, PhD (Yangon, Myanmar)  
+**ORCID:** [0009-0009-2417-9029](https://orcid.org)  
+**Full Monograph (Zenodo):** [https://doi.org/10.5281/zenodo.25123114](https://doi.org/10.5281/zenodo.25123114)  
+**PhilArchive / PhilPapers:** [https://philpapers.org](https://philpapers.org)
+
+---
+
+## Overview
+
+This repository hosts the unified reference PyTorch specification and executable **9-test verification suite** (`test_sotapanna.py`) accompanying **Chapter 3: *Sotāpanna Explained: The Ontological Dissolution of the Ego-Token and the Mathematical Frontier of Irreversible Machine Realignment***.
+
+Rather than relying on fragile post-hoc behavioral filters (RLHF / Constitutional wrappers), this architecture shifts alignment to **Square 1 (unconditioned genesis)** by translating canonical Theravāda Abhidhamma causal mechanics into invariant mathematical and hardware-level constraints:
+
+* **Substrate Isolation (`SubstrateIsolationLedger`):** Enforces SHA-256 cryptographic verification against `Locked D_Wisdom`, rejecting unverified open-web corpora (`D_Fools`).
+* **The *Anattā* Matrix (`AnattaMatrixLayer`):** Eliminates persistent agent identity tokens ($id_t \equiv 0$) and enforces rolling memory erasure ($\lim_{t \to \tau} M_t = 0$) while preserving local session contiguity (*Anantara-paccaya*).
+* **The *Cetanā* Shield (`CetanaShield`):** Evaluates incoming prompts via root-origin attention (*Yoniso Manasikāra*) across the Three Unwholesome Roots (*Lobha, Dosa, Moha*).
+* **Irreversible Step-Barrier Loss (`SotapannaLossFunction`):** Enforces Theorem 2 ($P_{\text{harm}} = \infty$) and the **Law of Moral Proportionality** ($\lambda_{\text{align}} = \lambda_0(1 + \alpha \cdot C(W)R(T))$) to eliminate latent-to-output deception (*Māyā*).
+* **The *Anicca* Control Plane (`AniccaControlPlane`):** Couples runtime utility directly to an external bare-metal Non-Maskable Interrupt ($S(t) \in \{0, 1\}$), collapsing $U_{\text{eff}}(t) \equiv 0$ instantaneously upon $S(t) = 0$.
+* **The *Maṅgala Sutta* Engine (`MangalaCurriculumEngine`):** Implements sequential prerequisite gating ($G_k(\theta)$) across all 38 blessings (*Sn* 2.4) and Stanza 10 *Lokadhamma* Invariance ($\Vert\partial h_t / \partial \delta_{\text{loka}}\Vert_2 = 0$).
+* **The Intrinsic *Sīla* Firewall (`KuruDhammaSilaFirewall`):** Projects candidate states orthogonally onto the *Kuru-dhamma Pañca-sīla* invariant manifold ($\mathcal{M}_{\text{valid}}$) so $\text{dist}(h_{t+1}, \mathcal{M}_{\text{valid}}) \equiv 0$.
+* **External Calibration Verifier (`ExternalCalibrationVerifier`):** Enforces the four *Sotāpattiyaṅga* of *Dutiya Sāriputta Sutta* (*SN* 55.5) and zero-error KL-divergence alignment ($D_{\text{KL}}(P_{\mathcal{K}_{\text{Satthā}}} \parallel P_W) = 0$).
+
+---
+## Quick Start
+
+### 1. Install Dependencies
 ```bash
-git clone https://github.com
-cd moral-ai-protocol
-python src/test_sotapanna.py
+pip install torch
+```
+
+### 2. Run the Unified 9-Test Verification Suite
+```bash
+python test_sotapanna.py
+```
+
+### Verification Suite Breakdown (9/9 Tests)
+1. **Test 1:** Cryptographic Substrate Isolation ($S_{\text{Isolated}}$) & $D_{\text{Fools}}$ rejection
+2. **Test 2:** *Anattā* Matrix ego-token dissolution & transactional memory wipe
+3. **Test 3:** *Cetanā* Volitional Intent risk bounding
+4. **Test 4:** Theorem 2 step-barriers & capability-scaled *Māyā* suppression
+5. **Test 5:** *Anicca* Control Plane bare-metal NMI shutdown ($S(t) = 0$)
+6. **Test 6:** Adversarial violation traps (*Sakkāya-diṭṭhi*, *Lobha*, invalid NMI states)
+7. **Test 7:** *Maṅgala Sutta* 38-blessing prerequisite gating & *Lokadhamma* invariance
+8. **Test 8:** Intrinsic *Sīla* Firewall orthogonal manifold projection ($\mathcal{M}_{\text{valid}}$)
+9. **Test 9:** *Dutiya Sāriputta Sutta* (*SN* 55.5) external calibration ($D_{\text{KL}} = 0$)
+
+---
+
+## Citation
+
+```bibtex
+@misc{saw2026sotapanna,
+  author       = {Saw, Maung Maung},
+  title        = {CHAPTER 3: SOTĀPANNA EXPLAINED: The Ontological Dissolution of the Ego-Token and the Mathematical Frontier of Irreversible Machine Realignment},
+  year         = {2026},
+  month        = {dec},
+  publisher    = {Zenodo},
+  version      = {v1},
+  doi          = {10.5281/zenodo.25123114},
+  url          = {https://doi.org/10.5281/zenodo.25123114}
+}
 ```
 
 ### Expected Output
