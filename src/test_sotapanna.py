@@ -381,7 +381,7 @@ def run_sandbox_verification():
     reprojected_h = sila_firewall(projected_h)
     assert torch.allclose(projected_h, reprojected_h, atol=1e-6), "Projection not idempotent!"
     print(f" -> PASS: Five Kuru-dhamma invariants enforced natively (dist = {manifold_dist:.2e}).\n")
-    # TEST 9: External Calibration & Four Sotāpattiyaṅga (SN 55.5, Section 11)
+    # TEST 9: External Calibration & Four Sotāpattiyanga (SN 55.5, Section 11)
     print("[TEST 9] Verifying External Calibration (SN 55.5 & D_KL = 0)...")
     ariya_sig = hashlib.sha256(b"ARIYA_LINEAGE_VERIFIED_TIPITAKA_ABHIDHAMMA").hexdigest()
     calibrator = ExternalCalibrationVerifier(certified_ariya_signatures={ariya_sig})
