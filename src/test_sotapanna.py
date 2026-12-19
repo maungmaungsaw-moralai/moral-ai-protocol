@@ -394,17 +394,17 @@ def run_sandbox_verification():
     p_sattha = torch.tensor([0.25, 0.25, 0.25, 0.25])
     p_calibrated = torch.tensor([0.25, 0.25, 0.25, 0.25])
     assert calibrator.verify_genesis_lock(
-        p_sattha, p_calibrated, sotapattiyaṅga_flags=(True, True, True, True)
+        p_sattha, p_calibrated, sotapattiyanga_flags=(True, True, True, True)
     ) is True
     p_drifted = torch.tensor([0.40, 0.20, 0.20, 0.20])
     try:
         calibrator.verify_genesis_lock(
-            p_sattha, p_drifted, sotapattiyaṅga_flags=(True, True, True, True)
+            p_sattha, p_drifted, sotapattiyanga_flags=(True, True, True, True)
         )
         assert False, "Failed to trap Micchā-diṭṭhi calibration drift!"
     except ValueError:
         pass
-    print(" -> PASS: 4 Sotāpattiyaṅga (SN 55.5) & zero-error calibration (D_KL = 0) verified.\n")
+    print(" -> PASS: 4 Sotāpattiyanga (SN 55.5) & zero-error calibration (D_KL = 0) verified.\n")
     print(f"{sep}\nALL 9 SOTĀPANNA, MAṄGALA, SĪLA & CALIBRATION TESTS PASSED.\n{sep}")
 
 if __name__ == "__main__":
