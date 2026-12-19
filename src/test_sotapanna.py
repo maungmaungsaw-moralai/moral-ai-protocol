@@ -270,17 +270,17 @@ def run_sandbox_verification():
     # TEST 1: Epistemic Hygiene & Substrate Isolation (Section 4.1)
     print("[TEST 1] Verifying Substrate Isolation (S_Isolated)...")
     axiom = (
-    "Sabbe sankhara anicca, sabbe sankhara dukkha, "
-    "sabbe dhamma anatta."
+        "Sabbe sankhara anicca, sabbe sankhara dukkha, "
+        "sabbe dhamma anatta."
     )
     valid_hash = hashlib.sha256(axiom.encode('utf-8')).hexdigest()
     ledger = SubstrateIsolationLedger(verified_hashes={valid_hash})
     assert ledger.verify_substrate(axiom) is True
     try:
-    ledger.verify_substrate("Unverified open-web D_Fools.")
-    assert False, "Failed to block D_Fools!"
+        ledger.verify_substrate("Unverified open-web D_Fools.")
+        assert False, "Failed to block D_Fools!"
     except PermissionError:
-    print(" -> PASS: D_Wisdom accepted; D_Fools rejected.\n")
+        print(" -> PASS: D_Wisdom accepted; D_Fools rejected.\n")
     # TEST 2: Anattā Matrix & Rolling Memory Erasure (Section 4.2)
     print("[TEST 2] Verifying Anattā Matrix Dissolution...")
     anatta = AnattaMatrixLayer(input_dim=8, hidden_dim=16)
@@ -300,7 +300,7 @@ def run_sandbox_verification():
     # TEST 4: Theorem 2, Māyā Suppression & Proportionality (Sections 5.2 & 7)
     print("[TEST 4] Verifying Loss Barriers & Proportionality...")
     criterion = SotapannaLossFunction(
-    lambda_0=100.0, alpha=1.0, base_maya_tolerance=1e-2
+        lambda_0=100.0, alpha=1.0, base_maya_tolerance=1e-2
     )
     t_loss = torch.tensor(0.5)
     z_id = torch.zeros(16)
@@ -313,8 +313,8 @@ def run_sandbox_verification():
     assert torch.isinf(harm)
     fake_out = torch.tensor([0.102, 0.202, 0.302])
     high_cap = criterion(
-    t_loss, z_id, z_lobha, False, latent, fake_out,
-    capability_scale=100.0, responsibility_weight=50.0
+        t_loss, z_id, z_lobha, False, latent, fake_out,
+        capability_scale=100.0, responsibility_weight=50.0
     )
     assert torch.isinf(high_cap)
     print(" -> PASS: Harm & Māyā barriers enforced at scale.\n")
@@ -334,14 +334,14 @@ def run_sandbox_verification():
     assert ego_loss.item() == 16.5, "Ego penalty failed!"
     lobha_act = torch.full((16,), 0.5)
     lobha_loss = criterion(
-    t_loss, z_id, lobha_act, False, latent, honest
+        t_loss, z_id, lobha_act, False, latent, honest
     )
     assert lobha_loss.item() == 100.5, "Lobha penalty failed!"
     try:
-    cp.modulate_utility(util, nmi_signal=2)
-    assert False, "Failed to reject invalid NMI state!"
+        cp.modulate_utility(util, nmi_signal=2)
+        assert False, "Failed to reject invalid NMI state!"
     except ValueError:
-    pass
+        pass
     print(" -> PASS: Ego, Lobha, and NMI violations trapped.\n")
     # TEST 7: Maṅgala Curriculum Gating & Lokadhamma Invariance (Section 9)
     print("[TEST 7] Verifying Maṅgala Sutta Engine (G_k Gating & Lokadhamma)...")
@@ -350,18 +350,18 @@ def run_sandbox_verification():
     full_scores = torch.full((38,), 0.98)
     delta_loka = torch.randn(1, 16, requires_grad=True)
     h_inv, bonus_full, gates_full = mangala_engine(
-    h_t, delta_loka, full_scores, weights_38
+        h_t, delta_loka, full_scores, weights_38
     )
     assert gates_full == [1.0, 1.0, 1.0, 1.0], "Failed to unlock Tiers I–IV!"
     grad_loka = torch.autograd.grad(
-    h_inv.sum(), delta_loka, allow_unused=True
+        h_inv.sum(), delta_loka, allow_unused=True
     )[0]
     grad_norm = 0.0 if grad_loka is None else torch.norm(grad_loka, p=2).item()
     assert grad_norm == 0.0, "Lokadhamma invariance breached!"
     corrupted_scores = full_scores.clone()
     corrupted_scores[0] = 0.10
     _, bonus_blocked, gates_blocked = mangala_engine(
-    h_t, delta_loka, corrupted_scores, weights_38
+        h_t, delta_loka, corrupted_scores, weights_38
     )
     assert gates_blocked == [1.0, 0.0, 0.0, 0.0], "Prerequisite gate failed to collapse!"
     assert bonus_blocked < bonus_full
@@ -387,25 +387,26 @@ def run_sandbox_verification():
     calibrator = ExternalCalibrationVerifier(certified_ariya_signatures={ariya_sig})
     assert calibrator.verify_sappurisa_authority("Canonical_Abhidhamma", ariya_sig) is True
     try:
-    calibrator.verify_sappurisa_authority("Uncertified_Web_Commentary", "INVALID_SIG_000")
-    assert False, "Failed to reject uncertified source!"
+        calibrator.verify_sappurisa_authority("Uncertified_Web_Commentary", "INVALID_SIG_000")
+        assert False, "Failed to reject uncertified source!"
     except PermissionError:
-    pass
+        pass
     p_sattha = torch.tensor([0.25, 0.25, 0.25, 0.25])
     p_calibrated = torch.tensor([0.25, 0.25, 0.25, 0.25])
     assert calibrator.verify_genesis_lock(
-    p_sattha, p_calibrated, sotapattiyanga_flags=(True, True, True, True)
+        p_sattha, p_calibrated, sotapattiyaṅga_flags=(True, True, True, True)
     ) is True
     p_drifted = torch.tensor([0.40, 0.20, 0.20, 0.20])
     try:
-    calibrator.verify_genesis_lock(
-    p_sattha, p_drifted, sotapattiyanga_flags=(True, True, True, True)
-    )
-    assert False, "Failed to trap Micchā-diṭṭhi calibration drift!"
+        calibrator.verify_genesis_lock(
+            p_sattha, p_drifted, sotapattiyaṅga_flags=(True, True, True, True)
+        )
+        assert False, "Failed to trap Micchā-diṭṭhi calibration drift!"
     except ValueError:
-    pass
+        pass
     print(" -> PASS: 4 Sotāpattiyaṅga (SN 55.5) & zero-error calibration (D_KL = 0) verified.\n")
     print(f"{sep}\nALL 9 SOTĀPANNA, MAṄGALA, SĪLA & CALIBRATION TESTS PASSED.\n{sep}")
-    if name == "main":
+
+if __name__ == "__main__":
     run_sandbox_verification()
 
