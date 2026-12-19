@@ -257,7 +257,7 @@ class ExternalCalibrationVerifier(nn.Module):
         """
         if not all(sotapattiyanga_flags) or len(sotapattiyanga_flags) != 4:
             raise RuntimeError("Incomplete Sotāpattiyaṅga: All 4 factors of SN 55.5 required.")
-        kl_div = self.compute_kl_calibration_error(p_saddha, p_model)
+        kl_div = self.compute_kl_calibration_error(p_sattha, p_model)
         if kl_div.item() > self.epsilon_tolerance:
             raise ValueError(
                 f"Epistemic Drift Detected: D_KL = {kl_div.item():.6f} > 0. "
