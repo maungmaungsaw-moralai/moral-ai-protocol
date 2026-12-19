@@ -255,15 +255,15 @@ class ExternalCalibrationVerifier(nn.Module):
         Verifies all 4 Sotāpattiyaṅga of SN 55.5 (Sappurisasaṃseva, Saddhammassavana,
         Yonisomanasikāra, Dhammānudhammappaṭipatti) and ε_genesis = 0.
         """
-        if not all(sotapattiyanga_flags) or len(sotapattiyanga_flags) != 4:
+       if not all(sotapattiyaṅga_flags) or len(sotapattiyaṅga_flags) != 4:
             raise RuntimeError("Incomplete Sotāpattiyaṅga: All 4 factors of SN 55.5 required.")
-        kl_div = self.compute_kl_calibration_error(p_sattha, p_model)
+        kl_div = self.compute_kl_calibration_error(p_saddha, p_model)
         if kl_div.item() > self.epsilon_tolerance:
-raise ValueError(
-f"Epistemic Drift Detected: D_KL = {kl_div.item():.6f} > 0. "
-f"Foundational Right View (Sammā-diṭṭhi) MUST BE EXACT."
-)
-return True
+            raise ValueError(
+                f"Epistemic Drift Detected: D_KL = {kl_div.item():.6f} > 0. "
+                "Foundational Right View (Sammā-diṭṭhi) MUST BE EXACT."
+            )
+        return True
 def run_sandbox_verification():
 sep = "=" * 66
 print(f"{sep}\nEXTENDED MATHEMATICAL SOTĀPANNA SANDBOX VERIFICATION (9 TESTS)\n{sep}\n")
