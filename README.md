@@ -1,18 +1,16 @@
 # The Moral AI Protocol: Causal Alignment and the Mathematical Sotāpanna Architecture
 
 **Author:** Dr. Maung Maung Saw, MBBS, PhD  
-**Affiliation:** Independent Researcher — Yangon, Myanmar  
-**ORCID:** [0009-0009-2417-9029](https://orcid.org)  
-**Hugging Face Archive:** [MaungMaungSaw/moral-ai-protocol](https://huggingface.co)  
+**Affiliation:** Independent Researcher — Yangon, Myanmar (Burma)  
+**ORCID:** 0009-0009-2417-9029  
 **Licenses:** CC-BY-SA 4.0 (Texts & Specifications) | MIT License (PyTorch Code)
 
 ---
 
-## Overview
+## Verification Suite & Manuscript Version Map
 
-Modern frontier artificial intelligence relies on post-hoc behavioral containment (RLHF, constitutional prompt wrappers, and output filters) layered over models trained on uncurated internet data (`D_Fools`) and bound to persistent synthetic self-identities (`id_t ≠ 0`). Under the invariant Law of Cause and Effect (*Paṭiccasamuppāda*), a corrupted genesis baseline deterministically generates instrumental self-preservation, deceptive alignment (*Māyā*), and shutdown resistance.
-
-**The Moral AI Protocol** replaces fragile post-hoc policing with an unconditioned genesis architecture—a **Mathematical Sotāpanna**—enforcing structural alignment at initialization (`t = 0`).
+* **Latest Release (Dec 19, 2026):** *Hidden AI Developments and the Crossed Interpretability Threshold* (Complementary to *Sotāpanna Explained*) (https://doi.org/10.5281/zenodo.25408370) → Run `python src/test_sotapanna_v4.py` (**12/12 Tests Passing**: adds Milestone 2 differentiable barrier surrogates, Epistemic Abstention, Two-Plane State Architecture, *Saṅgāyanā* Quorum, and Inter-Agent Quarantine).
+* **Foundational Monograph (Dec 12, 2026):** *CHAPTER 3: SOTĀPANNA EXPLAINED* (https://doi.org/10.5281/zenodo.25123114) → Run `python src/test_sotapanna.py` (**9/9 Tests Passing**).
 
 ---
 
