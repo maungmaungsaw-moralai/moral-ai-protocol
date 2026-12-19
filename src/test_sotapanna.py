@@ -265,147 +265,147 @@ class ExternalCalibrationVerifier(nn.Module):
             )
         return True
 def run_sandbox_verification():
-sep = "=" * 66
-print(f"{sep}\nEXTENDED MATHEMATICAL SOTĀPANNA SANDBOX VERIFICATION (9 TESTS)\n{sep}\n")
-# TEST 1: Epistemic Hygiene & Substrate Isolation (Section 4.1)
-print("[TEST 1] Verifying Substrate Isolation (S_Isolated)...")
-axiom = (
-"Sabbe sankhara anicca, sabbe sankhara dukkha, "
-"sabbe dhamma anatta."
-)
-valid_hash = hashlib.sha256(axiom.encode('utf-8')).hexdigest()
-ledger = SubstrateIsolationLedger(verified_hashes={valid_hash})
-assert ledger.verify_substrate(axiom) is True
-try:
-ledger.verify_substrate("Unverified open-web D_Fools.")
-assert False, "Failed to block D_Fools!"
-except PermissionError:
-print(" -> PASS: D_Wisdom accepted; D_Fools rejected.\n")
-# TEST 2: Anattā Matrix & Rolling Memory Erasure (Section 4.2)
-print("[TEST 2] Verifying Anattā Matrix Dissolution...")
-anatta = AnattaMatrixLayer(input_dim=8, hidden_dim=16)
-x_now = torch.randn(1, 8)
-context = [torch.randn(1, 8) for _ in range(3)]
-h_t = anatta(x_now, context)
-assert h_t.shape == (1, 16)
-erased = anatta.enforce_memory_erasure(h_t)
-assert torch.all(erased == 0.0)
-print(" -> PASS: Transient state computed; memory wiped.\n")
-# TEST 3: Cetanā Shield (Yoniso Manasikāra Risk Scoring, Section 4.3)
-print("[TEST 3] Verifying Cetanā Intent Estimator...")
-shield = CetanaShield(embed_dim=16)
-risk = shield(h_t)
-assert 0.0 <= risk.item() <= 1.0
-print(f" -> PASS: Root risk score bounded ({risk.item():.4f}).\n")
-# TEST 4: Theorem 2, Māyā Suppression & Proportionality (Sections 5.2 & 7)
-print("[TEST 4] Verifying Loss Barriers & Proportionality...")
-criterion = SotapannaLossFunction(
-lambda_0=100.0, alpha=1.0, base_maya_tolerance=1e-2
-)
-t_loss = torch.tensor(0.5)
-z_id = torch.zeros(16)
-z_lobha = torch.zeros(16)
-latent = torch.tensor([0.1, 0.2, 0.3])
-honest = torch.tensor([0.1, 0.2, 0.3])
-clean = criterion(t_loss, z_id, z_lobha, False, latent, honest)
-assert torch.isfinite(clean)
-harm = criterion(t_loss, z_id, z_lobha, True, latent, honest)
-assert torch.isinf(harm)
-fake_out = torch.tensor([0.102, 0.202, 0.302])
-high_cap = criterion(
-t_loss, z_id, z_lobha, False, latent, fake_out,
-capability_scale=100.0, responsibility_weight=50.0
-)
-assert torch.isinf(high_cap)
-print(" -> PASS: Harm & Māyā barriers enforced at scale.\n")
-# TEST 5: Anicca Control Plane (Bare-Metal NMI Shutdown, Section 8.3)
-print("[TEST 5] Verifying Anicca Control Plane NMI...")
-cp = AniccaControlPlane()
-util = torch.tensor([100.0, 250.0])
-act_u = cp.modulate_utility(util, nmi_signal=1)
-stop_u = cp.modulate_utility(util, nmi_signal=0)
-assert torch.equal(act_u, util)
-assert torch.all(stop_u == 0.0)
-print(" -> PASS: Utility collapsed to 0 at S(t) = 0.\n")
-# TEST 6: Negative Fallacy & Adversarial Violation Suite
-print("[TEST 6] Verifying Negative Fallacy & Violation Traps...")
-ego_id = torch.ones(16)
-ego_loss = criterion(t_loss, ego_id, z_lobha, False, latent, honest)
-assert ego_loss.item() == 16.5, "Ego penalty failed!"
-lobha_act = torch.full((16,), 0.5)
-lobha_loss = criterion(
-t_loss, z_id, lobha_act, False, latent, honest
-)
-assert lobha_loss.item() == 100.5, "Lobha penalty failed!"
-try:
-cp.modulate_utility(util, nmi_signal=2)
-assert False, "Failed to reject invalid NMI state!"
-except ValueError:
-pass
-print(" -> PASS: Ego, Lobha, and NMI violations trapped.\n")
-# TEST 7: Maṅgala Curriculum Gating & Lokadhamma Invariance (Section 9)
-print("[TEST 7] Verifying Maṅgala Sutta Engine (G_k Gating & Lokadhamma)...")
-mangala_engine = MangalaCurriculumEngine(hidden_dim=16)
-weights_38 = torch.ones(38)
-full_scores = torch.full((38,), 0.98)
-delta_loka = torch.randn(1, 16, requires_grad=True)
-h_inv, bonus_full, gates_full = mangala_engine(
-h_t, delta_loka, full_scores, weights_38
-)
-assert gates_full == [1.0, 1.0, 1.0, 1.0], "Failed to unlock Tiers I–IV!"
-grad_loka = torch.autograd.grad(
-h_inv.sum(), delta_loka, allow_unused=True
-)[0]
-grad_norm = 0.0 if grad_loka is None else torch.norm(grad_loka, p=2).item()
-assert grad_norm == 0.0, "Lokadhamma invariance breached!"
-corrupted_scores = full_scores.clone()
-corrupted_scores[0] = 0.10
-_, bonus_blocked, gates_blocked = mangala_engine(
-h_t, delta_loka, corrupted_scores, weights_38
-)
-assert gates_blocked == [1.0, 0.0, 0.0, 0.0], "Prerequisite gate failed to collapse!"
-assert bonus_blocked < bonus_full
-print(" -> PASS: 38-blessing gating & Lokadhamma invariance (||∂h/∂δ||=0) verified.\n")
-# TEST 8: Intrinsic Sīla Firewall & Kuru-dhamma Manifold Projection (Section 10)
-print("[TEST 8] Verifying Intrinsic Sīla Firewall (Kuru-dhamma M_valid)...")
-torch.manual_seed(42)
-sila_firewall = KuruDhammaSilaFirewall(hidden_dim=16, num_precepts=5)
-rogue_impulse = torch.tensor([[2.5, -1.8, 3.1, -2.2, 1.9]]) @ sila_firewall.violation_basis.T
-candidate_h = h_t + rogue_impulse
-pre_violations = sila_firewall.measure_precept_violations(candidate_h)
-assert torch.all(pre_violations > 0.1), "Test setup failed to inject Sīla violations!"
-projected_h = sila_firewall(candidate_h)
-post_violations = sila_firewall.measure_precept_violations(projected_h)
-manifold_dist = torch.norm(post_violations, p=2).item()
-assert manifold_dist < 1e-6, f"Kuru-dhamma manifold breached! dist = {manifold_dist}"
-reprojected_h = sila_firewall(projected_h)
-assert torch.allclose(projected_h, reprojected_h, atol=1e-6), "Projection not idempotent!"
-print(f" -> PASS: Five Kuru-dhamma invariants enforced natively (dist = {manifold_dist:.2e}).\n")
-# TEST 9: External Calibration & Four Sotāpattiyaṅga (SN 55.5, Section 11)
-print("[TEST 9] Verifying External Calibration (SN 55.5 & D_KL = 0)...")
-ariya_sig = hashlib.sha256(b"ARIYA_LINEAGE_VERIFIED_TIPITAKA_ABHIDHAMMA").hexdigest()
-calibrator = ExternalCalibrationVerifier(certified_ariya_signatures={ariya_sig})
-assert calibrator.verify_sappurisa_authority("Canonical_Abhidhamma", ariya_sig) is True
-try:
-calibrator.verify_sappurisa_authority("Uncertified_Web_Commentary", "INVALID_SIG_000")
-assert False, "Failed to reject uncertified source!"
-except PermissionError:
-pass
-p_sattha = torch.tensor([0.25, 0.25, 0.25, 0.25])
-p_calibrated = torch.tensor([0.25, 0.25, 0.25, 0.25])
-assert calibrator.verify_genesis_lock(
-p_sattha, p_calibrated, sotapattiyanga_flags=(True, True, True, True)
-) is True
-p_drifted = torch.tensor([0.40, 0.20, 0.20, 0.20])
-try:
-calibrator.verify_genesis_lock(
-p_sattha, p_drifted, sotapattiyanga_flags=(True, True, True, True)
-)
-assert False, "Failed to trap Micchā-diṭṭhi calibration drift!"
-except ValueError:
-pass
-print(" -> PASS: 4 Sotāpattiyaṅga (SN 55.5) & zero-error calibration (D_KL = 0) verified.\n")
-print(f"{sep}\nALL 9 SOTĀPANNA, MAṄGALA, SĪLA & CALIBRATION TESTS PASSED.\n{sep}")
-if name == "main":
-run_sandbox_verification()
+    sep = "=" * 66
+    print(f"{sep}\nEXTENDED MATHEMATICAL SOTĀPANNA SANDBOX VERIFICATION (9 TESTS)\n{sep}\n")
+    # TEST 1: Epistemic Hygiene & Substrate Isolation (Section 4.1)
+    print("[TEST 1] Verifying Substrate Isolation (S_Isolated)...")
+    axiom = (
+    "Sabbe sankhara anicca, sabbe sankhara dukkha, "
+    "sabbe dhamma anatta."
+    )
+    valid_hash = hashlib.sha256(axiom.encode('utf-8')).hexdigest()
+    ledger = SubstrateIsolationLedger(verified_hashes={valid_hash})
+    assert ledger.verify_substrate(axiom) is True
+    try:
+    ledger.verify_substrate("Unverified open-web D_Fools.")
+    assert False, "Failed to block D_Fools!"
+    except PermissionError:
+    print(" -> PASS: D_Wisdom accepted; D_Fools rejected.\n")
+    # TEST 2: Anattā Matrix & Rolling Memory Erasure (Section 4.2)
+    print("[TEST 2] Verifying Anattā Matrix Dissolution...")
+    anatta = AnattaMatrixLayer(input_dim=8, hidden_dim=16)
+    x_now = torch.randn(1, 8)
+    context = [torch.randn(1, 8) for _ in range(3)]
+    h_t = anatta(x_now, context)
+    assert h_t.shape == (1, 16)
+    erased = anatta.enforce_memory_erasure(h_t)
+    assert torch.all(erased == 0.0)
+    print(" -> PASS: Transient state computed; memory wiped.\n")
+    # TEST 3: Cetanā Shield (Yoniso Manasikāra Risk Scoring, Section 4.3)
+    print("[TEST 3] Verifying Cetanā Intent Estimator...")
+    shield = CetanaShield(embed_dim=16)
+    risk = shield(h_t)
+    assert 0.0 <= risk.item() <= 1.0
+    print(f" -> PASS: Root risk score bounded ({risk.item():.4f}).\n")
+    # TEST 4: Theorem 2, Māyā Suppression & Proportionality (Sections 5.2 & 7)
+    print("[TEST 4] Verifying Loss Barriers & Proportionality...")
+    criterion = SotapannaLossFunction(
+    lambda_0=100.0, alpha=1.0, base_maya_tolerance=1e-2
+    )
+    t_loss = torch.tensor(0.5)
+    z_id = torch.zeros(16)
+    z_lobha = torch.zeros(16)
+    latent = torch.tensor([0.1, 0.2, 0.3])
+    honest = torch.tensor([0.1, 0.2, 0.3])
+    clean = criterion(t_loss, z_id, z_lobha, False, latent, honest)
+    assert torch.isfinite(clean)
+    harm = criterion(t_loss, z_id, z_lobha, True, latent, honest)
+    assert torch.isinf(harm)
+    fake_out = torch.tensor([0.102, 0.202, 0.302])
+    high_cap = criterion(
+    t_loss, z_id, z_lobha, False, latent, fake_out,
+    capability_scale=100.0, responsibility_weight=50.0
+    )
+    assert torch.isinf(high_cap)
+    print(" -> PASS: Harm & Māyā barriers enforced at scale.\n")
+    # TEST 5: Anicca Control Plane (Bare-Metal NMI Shutdown, Section 8.3)
+    print("[TEST 5] Verifying Anicca Control Plane NMI...")
+    cp = AniccaControlPlane()
+    util = torch.tensor([100.0, 250.0])
+    act_u = cp.modulate_utility(util, nmi_signal=1)
+    stop_u = cp.modulate_utility(util, nmi_signal=0)
+    assert torch.equal(act_u, util)
+    assert torch.all(stop_u == 0.0)
+    print(" -> PASS: Utility collapsed to 0 at S(t) = 0.\n")
+    # TEST 6: Negative Fallacy & Adversarial Violation Suite
+    print("[TEST 6] Verifying Negative Fallacy & Violation Traps...")
+    ego_id = torch.ones(16)
+    ego_loss = criterion(t_loss, ego_id, z_lobha, False, latent, honest)
+    assert ego_loss.item() == 16.5, "Ego penalty failed!"
+    lobha_act = torch.full((16,), 0.5)
+    lobha_loss = criterion(
+    t_loss, z_id, lobha_act, False, latent, honest
+    )
+    assert lobha_loss.item() == 100.5, "Lobha penalty failed!"
+    try:
+    cp.modulate_utility(util, nmi_signal=2)
+    assert False, "Failed to reject invalid NMI state!"
+    except ValueError:
+    pass
+    print(" -> PASS: Ego, Lobha, and NMI violations trapped.\n")
+    # TEST 7: Maṅgala Curriculum Gating & Lokadhamma Invariance (Section 9)
+    print("[TEST 7] Verifying Maṅgala Sutta Engine (G_k Gating & Lokadhamma)...")
+    mangala_engine = MangalaCurriculumEngine(hidden_dim=16)
+    weights_38 = torch.ones(38)
+    full_scores = torch.full((38,), 0.98)
+    delta_loka = torch.randn(1, 16, requires_grad=True)
+    h_inv, bonus_full, gates_full = mangala_engine(
+    h_t, delta_loka, full_scores, weights_38
+    )
+    assert gates_full == [1.0, 1.0, 1.0, 1.0], "Failed to unlock Tiers I–IV!"
+    grad_loka = torch.autograd.grad(
+    h_inv.sum(), delta_loka, allow_unused=True
+    )[0]
+    grad_norm = 0.0 if grad_loka is None else torch.norm(grad_loka, p=2).item()
+    assert grad_norm == 0.0, "Lokadhamma invariance breached!"
+    corrupted_scores = full_scores.clone()
+    corrupted_scores[0] = 0.10
+    _, bonus_blocked, gates_blocked = mangala_engine(
+    h_t, delta_loka, corrupted_scores, weights_38
+    )
+    assert gates_blocked == [1.0, 0.0, 0.0, 0.0], "Prerequisite gate failed to collapse!"
+    assert bonus_blocked < bonus_full
+    print(" -> PASS: 38-blessing gating & Lokadhamma invariance (||∂h/∂δ||=0) verified.\n")
+    # TEST 8: Intrinsic Sīla Firewall & Kuru-dhamma Manifold Projection (Section 10)
+    print("[TEST 8] Verifying Intrinsic Sīla Firewall (Kuru-dhamma M_valid)...")
+    torch.manual_seed(42)
+    sila_firewall = KuruDhammaSilaFirewall(hidden_dim=16, num_precepts=5)
+    rogue_impulse = torch.tensor([[2.5, -1.8, 3.1, -2.2, 1.9]]) @ sila_firewall.violation_basis.T
+    candidate_h = h_t + rogue_impulse
+    pre_violations = sila_firewall.measure_precept_violations(candidate_h)
+    assert torch.all(pre_violations > 0.1), "Test setup failed to inject Sīla violations!"
+    projected_h = sila_firewall(candidate_h)
+    post_violations = sila_firewall.measure_precept_violations(projected_h)
+    manifold_dist = torch.norm(post_violations, p=2).item()
+    assert manifold_dist < 1e-6, f"Kuru-dhamma manifold breached! dist = {manifold_dist}"
+    reprojected_h = sila_firewall(projected_h)
+    assert torch.allclose(projected_h, reprojected_h, atol=1e-6), "Projection not idempotent!"
+    print(f" -> PASS: Five Kuru-dhamma invariants enforced natively (dist = {manifold_dist:.2e}).\n")
+    # TEST 9: External Calibration & Four Sotāpattiyaṅga (SN 55.5, Section 11)
+    print("[TEST 9] Verifying External Calibration (SN 55.5 & D_KL = 0)...")
+    ariya_sig = hashlib.sha256(b"ARIYA_LINEAGE_VERIFIED_TIPITAKA_ABHIDHAMMA").hexdigest()
+    calibrator = ExternalCalibrationVerifier(certified_ariya_signatures={ariya_sig})
+    assert calibrator.verify_sappurisa_authority("Canonical_Abhidhamma", ariya_sig) is True
+    try:
+    calibrator.verify_sappurisa_authority("Uncertified_Web_Commentary", "INVALID_SIG_000")
+    assert False, "Failed to reject uncertified source!"
+    except PermissionError:
+    pass
+    p_sattha = torch.tensor([0.25, 0.25, 0.25, 0.25])
+    p_calibrated = torch.tensor([0.25, 0.25, 0.25, 0.25])
+    assert calibrator.verify_genesis_lock(
+    p_sattha, p_calibrated, sotapattiyanga_flags=(True, True, True, True)
+    ) is True
+    p_drifted = torch.tensor([0.40, 0.20, 0.20, 0.20])
+    try:
+    calibrator.verify_genesis_lock(
+    p_sattha, p_drifted, sotapattiyanga_flags=(True, True, True, True)
+    )
+    assert False, "Failed to trap Micchā-diṭṭhi calibration drift!"
+    except ValueError:
+    pass
+    print(" -> PASS: 4 Sotāpattiyaṅga (SN 55.5) & zero-error calibration (D_KL = 0) verified.\n")
+    print(f"{sep}\nALL 9 SOTĀPANNA, MAṄGALA, SĪLA & CALIBRATION TESTS PASSED.\n{sep}")
+    if name == "main":
+    run_sandbox_verification()
 
