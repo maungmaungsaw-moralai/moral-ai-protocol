@@ -8,7 +8,7 @@
 ---
 ## Sotāpanna-Inspired Moral AI: Co-Existing and Co-Prospering with Human Beings
 ## OMINIPOTENTIAL AI WITH INTRINSIC METTA 
---
+---
 
 ## Verification Suite & Manuscript Version Map
 
